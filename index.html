@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="id">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Pembelajaran Formulir Web - Bootstrap 5.3</title>
+		<link
+			href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+			rel="stylesheet"
+		/>
+		<link
+			rel="stylesheet"
+			href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css"
+		/>
+		<style>
+			:root {
+				--primary-color: #4e73df;
+				--secondary-color: #2e59d9;
+				--accent-color: #36b9cc;
+				--light-bg: #f8f9fc;
+				--dark-text: #2e3a59;
+			}
+
+			body {
+				background-color: #f5f7fb;
+				font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+				color: var(--dark-text);
+			}
+
+			.navbar {
+				background: linear-gradient(
+					135deg,
+					var(--primary-color),
+					var(--secondary-color)
+				);
+				box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+			}
+
+			.hero-section {
+				background: linear-gradient(120deg, #e0f7fa, #f5f7fb);
+				padding: 4rem 0;
+				border-bottom: 1px solid #e0e6ed;
+			}
+
+			.card {
+				border-radius: 0.7rem;
+				box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.05);
+				margin-bottom: 1.5rem;
+				border: none;
+				transition: transform 0.3s ease;
+			}
+
+			.card:hover {
+				transform: translateY(-5px);
+				box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.08);
+			}
+
+			.section-title {
+				position: relative;
+				padding-bottom: 15px;
+				margin-bottom: 30px;
+				border-bottom: 2px solid var(--primary-color);
+			}
+
+			.section-title::after {
+				content: "";
+				position: absolute;
+				left: 0;
+				bottom: -2px;
+				width: 70px;
+				height: 4px;
+				background: var(--accent-color);
+			}
+
+			.example-form {
+				background-color: white;
+				padding: 25px;
+				border-radius: 10px;
+				box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+			}
+
+			.btn-primary {
+				background: linear-gradient(
+					to right,
+					var(--primary-color),
+					var(--secondary-color)
+				);
+				border: none;
+				padding: 10px 25px;
+			}
+
+			.btn-primary:hover {
+				background: linear-gradient(to right, var(--secondary-color), #1a3db0);
+			}
+
+			.feature-icon {
+				width: 60px;
+				height: 60px;
+				background: linear-gradient(135deg, var(--accent-color), #2c9faf);
+				color: white;
+				border-radius: 50%;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				margin: 0 auto 20px;
+				font-size: 24px;
+			}
+
+			.tab-content {
+				padding: 25px;
+				background: white;
+				border-radius: 0 0 10px 10px;
+				box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+			}
+
+			.nav-tabs .nav-link {
+				color: var(--dark-text);
+				font-weight: 500;
+			}
+
+			.nav-tabs .nav-link.active {
+				background: linear-gradient(to bottom, #f8f9fc, white);
+				border-bottom: 3px solid var(--primary-color);
+				font-weight: 600;
+			}
+
+			.quiz-item {
+				margin-bottom: 20px;
+				padding: 15px;
+				border-left: 4px solid var(--accent-color);
+				background-color: #f8f9fc;
+				border-radius: 0 8px 8px 0;
+			}
+
+			.quiz-options label {
+				display: block;
+				padding: 10px;
+				margin: 5px 0;
+				background-color: white;
+				border: 1px solid #e0e6ed;
+				border-radius: 5px;
+				cursor: pointer;
+				transition: all 0.2s;
+			}
+
+			.quiz-options label:hover {
+				background-color: #f0f5ff;
+				border-color: var(--primary-color);
+			}
+
+			footer {
+				background: linear-gradient(135deg, var(--dark-text), #1a2540);
+				color: white;
+				padding: 30px 0 15px;
+			}
+
+			.form-control:focus {
+				box-shadow: 0 0 0 0.25rem rgba(78, 115, 223, 0.25);
+				border-color: var(--primary-color);
+			}
+
+			.form-check-input:checked {
+				background-color: var(--primary-color);
+				border-color: var(--primary-color);
+			}
+
+			.highlight {
+				background-color: rgba(78, 115, 223, 0.1);
+				padding: 2px 5px;
+				border-radius: 3px;
+				font-weight: 500;
+			}
+		</style>
+	</head>
+	<body>
+		<!-- Navbar -->
+		<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+			<div class="container">
+				<a class="navbar-brand d-flex align-items-center" href="#"
+					><i class="bi bi-code-slash me-2"></i
+					><strong>Formulir Web dengan Bootstrap</strong></a
+				><button
+					class="navbar-toggler"
+					type="button"
+					data-bs-toggle="collapse"
+					data-bs-target="#navbarNav"
+				>
+					<span class="navbar-toggler-icon"></span>
+				</button>
+				<div class="collapse navbar-collapse" id="navbarNav">
+					<ul class="navbar-nav ms-auto">
+						<li class="nav-item">
+							<a class="nav-link active" href="#materi">Materi</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="#studi-kasus">Studi Kasus</a>
+						</li>
+						<li class="nav-item"><a class="nav-link" href="#lks">LKS</a></li>
+					</ul>
+				</div>
+			</div>
+		</nav>
+		<!-- Hero Section -->
+		<section class="hero-section">
+			<div class="container">
+				<div class="row align-items-center">
+					<div class="col-lg-6">
+						<h1 class="display-4 fw-bold mb-3">Pembelajaran Formulir Web</h1>
+						<p class="lead mb-4"></p>
+						<div class="d-flex gap-2">
+							<a href="#materi" class="btn btn-primary btn-lg">Mulai Belajar</a
+							><a href="#studi-kasus" class="btn btn-outline-primary btn-lg"
+								>Lihat Studi Kasus</a
+							>
+						</div>
+					</div>
+					<div class="col-lg-6 text-center">
+						<img
+							src="https://cdn.pixabay.com/photo/2021/08/04/13/06/software-developer-6521720_960_720.png"
+							alt="Web Development"
+							class="img-fluid"
+							style="max-height: 300px"
+						/>
+					</div>
+				</div>
+			</div>
+		</section>
+		<!-- Materi Pembelajaran -->
+		<section id="materi" class="py-5">
+			<div class="container">
+				<h2 class="section-title">Materi Pembelajaran</h2>
+				<div class="row mb-5">
+					<div class="col-md-4 mb-4">
+						<div class="card h-100">
+							<div class="card-body text-center">
+								<div class="feature-icon"><i class="bi bi-input-cursor-text"></i></div>
+								<h5 class="card-title">Komponen Formulir</h5>
+								<p class="card-text">
+									Elemen dasar formulir web: input, textarea, select, checkbox, radio
+									button, dan tombol. Penggunaan class
+									<span class="highlight">form-control</span>,
+									<span class="highlight">form-label</span>, dan
+									<span class="highlight">form-select</span> di Bootstrap.
+								</p>
+							</div>
+						</div>
+					</div>
+					<div class="col-md-4 mb-4">
+						<div class="card h-100">
+							<div class="card-body text-center">
+								<div class="feature-icon"><i class="bi bi-layout-wtf"></i></div>
+								<h5 class="card-title">Layout Formulir</h5>
+								<p class="card-text">
+									Mengatur tata letak formulir dengan sistem grid Bootstrap. Penggunaan
+									<span class="highlight">row</span> dan
+									<span class="highlight">col</span> untuk layout responsif.
+									Pengelompokan field dengan <span class="highlight">mb-3</span> dan
+									<span class="highlight">form-group</span>.
+								</p>
+							</div>
+						</div>
+					</div>
+					<div class="col-md-4 mb-4">
+						<div class="card h-100">
+							<div class="card-body text-center">
+								<div class="feature-icon"><i class="bi bi-patch-check"></i></div>
+								<h5 class="card-title">Validasi Formulir</h5>
+								<p class="card-text">
+									Teknik validasi formulir dengan HTML5 dan Bootstrap. Penggunaan atribut
+									<span class="highlight">required</span>,
+									<span class="highlight">pattern</span>, dan tipe input khusus. Feedback
+									validasi dengan class <span class="highlight">is-valid</span> dan
+									<span class="highlight">is-invalid</span>.
+								</p>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="card mb-5">
+					<div class="card-header bg-white">
+						<h3 class="mb-0">Contoh Formulir Dasar</h3>
+					</div>
+					<div class="card-body">
+						<div class="row">
+							<div class="col-md-6">
+								<div class="example-form">
+									<form>
+										<div class="mb-3">
+											<label for="nama" class="form-label">Nama Lengkap</label
+											><input
+												type="text"
+												class="form-control"
+												id="nama"
+												placeholder="Masukkan nama lengkap"
+											/>
+										</div>
+										<div class="mb-3">
+											<label for="email" class="form-label">Email</label
+											><input
+												type="email"
+												class="form-control"
+												id="email"
+												placeholder="nama@contoh.com"
+											/>
+										</div>
+										<div class="mb-3">
+											<label for="jenisKelamin" class="form-label">Jenis Kelamin</label>
+											<div class="form-check">
+												<input
+													class="form-check-input"
+													type="radio"
+													name="jenisKelamin"
+													id="laki"
+												/><label class="form-check-label" for="laki">Laki-laki</label>
+											</div>
+											<div class="form-check">
+												<input
+													class="form-check-input"
+													type="radio"
+													name="jenisKelamin"
+													id="perempuan"
+												/><label class="form-check-label" for="perempuan">Perempuan</label>
+											</div>
+										</div>
+										<div class="mb-3">
+											<label for="minat" class="form-label">Minat</label
+											><select class="form-select" id="minat">
+												<option selected>Pilih minat</option>
+												<option value="1">Web Development</option>
+												<option value="2">Mobile Development</option>
+												<option value="3">UI/UX Design</option>
+											</select>
+										</div>
+										<div class="mb-3 form-check">
+											<input type="checkbox" class="form-check-input" id="setuju" /><label
+												class="form-check-label"
+												for="setuju"
+												>Saya setuju dengan syarat dan ketentuan</label
+											>
+										</div>
+										<button type="submit" class="btn btn-primary">Submit</button>
+									</form>
+								</div>
+							</div>
+							<div class="col-md-6">
+								<h4>Struktur Kode Formulir</h4>
+								<pre><code>&lt;form&gt;
+  &lt;div class="mb-3"&gt;
+    &lt;label class="form-label"&gt;...&lt;/label&gt;
+    &lt;input type="text" class="form-control"&gt;
+  &lt;/div&gt;
+
+  &lt;div class="mb-3"&gt;
+    &lt;div class="form-check"&gt;
+      &lt;input class="form-check-input" type="radio"&gt;
+      &lt;label class="form-check-label"&gt;...&lt;/label&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class="mb-3"&gt;
+    &lt;select class="form-select"&gt;
+      &lt;option&gt;...&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/div&gt;
+
+  &lt;button type="submit" class="btn btn-primary"&gt;
+    Submit
+  &lt;/button&gt;
+&lt;/form&gt;</code></pre>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+		<!-- Studi Kasus -->
+		<section id="studi-kasus" class="py-5 bg-light">
+			<div class="container">
+				<h2 class="section-title">5 Studi Kasus Formulir</h2>
+				<p class="lead mb-4">
+					Berikut adalah contoh implementasi formulir untuk berbagai kebutuhan:
+				</p>
+
+				<ul class="nav nav-tabs mb-4" id="myTab" role="tablist">
+					<li class="nav-item" role="presentation">
+						<button
+							class="nav-link active"
+							id="case1-tab"
+							data-bs-toggle="tab"
+							data-bs-target="#case1"
+							type="button"
+						>
+							Pendaftaran Akun
+						</button>
+					</li>
+					<li class="nav-item" role="presentation">
+						<button
+							class="nav-link"
+							id="case2-tab"
+							data-bs-toggle="tab"
+							data-bs-target="#case2"
+							type="button"
+						>
+							Pemesanan Produk
+						</button>
+					</li>
+					<li class="nav-item" role="presentation">
+						<button
+							class="nav-link"
+							id="case3-tab"
+							data-bs-toggle="tab"
+							data-bs-target="#case3"
+							type="button"
+						>
+							Formulir Kontak
+						</button>
+					</li>
+					<li class="nav-item" role="presentation">
+						<button
+							class="nav-link"
+							id="case4-tab"
+							data-bs-toggle="tab"
+							data-bs-target="#case4"
+							type="button"
+						>
+							Survey Kepuasan
+						</button>
+					</li>
+					<li class="nav-item" role="presentation">
+						<button
+							class="nav-link"
+							id="case5-tab"
+							data-bs-toggle="tab"
+							data-bs-target="#case5"
+							type="button"
+						>
+							Formulir Pembayaran
+						</button>
+					</li>
+				</ul>
+
+				<div class="tab-content" id="myTabContent">
+					<!-- Studi Kasus 1 -->
+					<div class="tab-pane fade show active" id="case1" role="tabpanel">
+						<h3>Formulir Pendaftaran Akun</h3>
+						<p>Formulir untuk pendaftaran akun baru pada sebuah platform digital.</p>
+
+						<div class="row">
+							<div class="col-md-6">
+								<form class="example-form">
+									<div class="row mb-3">
+										<div class="col-md-6">
+											<label class="form-label">Nama Depan</label
+											><input type="text" class="form-control" required />
+										</div>
+										<div class="col-md-6">
+											<label class="form-label">Nama Belakang</label
+											><input type="text" class="form-control" />
+										</div>
+									</div>
+
+									<div class="mb-3">
+										<label class="form-label">Email</label
+										><input type="email" class="form-control" required />
+									</div>
+
+									<div class="mb-3">
+										<label class="form-label">Password</label
+										><input type="password" class="form-control" required />
+										<div class="form-text">Minimal 8 karakter</div>
+									</div>
+
+									<div class="mb-3">
+										<label class="form-label">Tanggal Lahir</label
+										><input type="date" class="form-control" />
+									</div>
+
+									<div class="mb-3">
+										<label class="form-label">Jenis Akun</label
+										><select class="form-select">
+											<option>Personal</option>
+											<option>Bisnis</option>
+											<option>Organisasi</option>
+										</select>
+									</div>
+
+									<div class="mb-3 form-check">
+										<input type="checkbox" class="form-check-input" required /><label
+											class="form-check-label"
+											>Saya menyetujui syarat dan ketentuan</label
+										>
+									</div>
+
+									<button type="submit" class="btn btn-primary">Daftar</button>
+								</form>
+							</div>
+							<div class="col-md-6">
+								<div class="card">
+									<div class="card-body">
+										<h5>Fitur yang Digunakan:</h5>
+										<ul>
+											<li>Input grup untuk nama depan dan belakang</li>
+											<li>Validasi email dan password</li>
+											<li>Input tanggal dengan date picker</li>
+											<li>Dropdown untuk jenis akun</li>
+											<li>Checkbox persetujuan</li>
+											<li>Layout responsif dengan grid system</li>
+										</ul>
+
+										<h5 class="mt-4">Kode Penting:</h5>
+										<pre><code>&lt;!-- Input grup nama --&gt;
+&lt;div class="row mb-3"&gt;
+  &lt;div class="col-md-6"&gt;
+    &lt;input type="text" class="form-control" required&gt;
+  &lt;/div&gt;
+  &lt;div class="col-md-6"&gt;
+    &lt;input type="text" class="form-control"&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Input password --&gt;
+&lt;input type="password" class="form-control" required&gt;</code></pre>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Studi Kasus 2 -->
+					<div class="tab-pane fade" id="case2" role="tabpanel">
+						<h3>Formulir Pemesanan Produk</h3>
+						<p>Formulir untuk pemesanan produk pada toko online.</p>
+						<div class="alert alert-info">
+							Kode implementasi untuk studi kasus ini ditampilkan di bagian bawah.
+						</div>
+					</div>
+
+					<!-- Studi Kasus 3 -->
+					<div class="tab-pane fade" id="case3" role="tabpanel">
+						<h3>Formulir Kontak</h3>
+						<p>Formulir untuk mengirim pesan kontak ke perusahaan.</p>
+						<div class="alert alert-info">
+							Kode implementasi untuk studi kasus ini ditampilkan di bagian bawah.
+						</div>
+					</div>
+
+					<!-- Studi Kasus 4 -->
+					<div class="tab-pane fade" id="case4" role="tabpanel">
+						<h3>Survey Kepuasan Pelanggan</h3>
+						<p>Formulir untuk mengumpulkan feedback kepuasan pelanggan.</p>
+						<div class="alert alert-info">
+							Kode implementasi untuk studi kasus ini ditampilkan di bagian bawah.
+						</div>
+					</div>
+
+					<!-- Studi Kasus 5 -->
+					<div class="tab-pane fade" id="case5" role="tabpanel">
+						<h3>Formulir Pembayaran</h3>
+						<p>Formulir untuk memasukkan detail pembayaran.</p>
+						<div class="alert alert-info">
+							Kode implementasi untuk studi kasus ini ditampilkan di bagian bawah.
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+		<!-- Lembar Kerja Siswa -->
+		<section id="lks" class="py-5">
+			<div class="container">
+				<h2 class="section-title">Lembar Kerja Siswa (LKS)</h2>
+				<p class="lead mb-4">
+					Jawablah 10 pertanyaan berikut terkait formulir web dengan Bootstrap 5.3:
+				</p>
+
+				<div class="card">
+					<div class="card-body">
+						<div class="quiz-item">
+							<h5>1. Apa fungsi utama dari class "form-control" pada Bootstrap?</h5>
+							<div class="quiz-options">
+								<label><input type="radio" name="q1" /> Mengubah ukuran font </label
+								><label
+									><input type="radio" name="q1" data-correct /> Memberikan styling dasar
+									untuk input, select, dan textarea </label
+								><label
+									><input type="radio" name="q1" /> Menambahkan validasi otomatis </label
+								><label
+									><input type="radio" name="q1" />
+									Membuat elemen menjadi responsif
+								</label>
+							</div>
+						</div>
+
+						<div class="quiz-item">
+							<h5>2. Bagaimana cara membuat label untuk input pada Bootstrap?</h5>
+							<div class="quiz-options">
+								<label
+									><input type="radio" name="q2" />&lt;label class="input-label"&gt; </label
+								><label
+									><input type="radio" name="q2" data-correct />&lt;label
+									class="form-label"&gt; </label
+								><label
+									><input type="radio" name="q2" />&lt;label class="label-control"&gt; </label
+								><label
+									><input type="radio" name="q2" />&lt;label
+									class="form-control-label"&gt;
+								</label>
+							</div>
+						</div>
+
+						<div class="quiz-item">
+							<h5>
+								3. Apa fungsi dari class "mb-3" pada div yang membungkus form-group?
+							</h5>
+							<div class="quiz-options">
+								<label
+									><input type="radio" name="q3" data-correct /> Memberikan margin bottom
+									sebesar 1rem </label
+								><label
+									><input type="radio" name="q3" /> Membuat border pada form group </label
+								><label
+									><input type="radio" name="q3" /> Mengubah warna background </label
+								><label
+									><input type="radio" name="q3" />
+									Menambahkan padding
+								</label>
+							</div>
+						</div>
+
+						<div class="quiz-item">
+							<h5>4. Bagaimana cara membuat radio button dengan Bootstrap?</h5>
+							<div class="quiz-options">
+								<label
+									><input type="radio" name="q4" />&lt;input type="radio"
+									class="radio-button"&gt; </label
+								><label
+									><input type="radio" name="q4" />&lt;div
+									class="form-radio"&gt;...&lt;/div&gt; </label
+								><label
+									><input type="radio" name="q4" data-correct />&lt;div
+									class="form-check"&gt; &lt;input class="form-check-input"
+									type="radio"&gt; &lt;label
+									class="form-check-label"&gt;...&lt;/label&gt; &lt;/div&gt; </label
+								><label
+									><input type="radio" name="q4" />&lt;radio class="form-control"&gt;
+								</label>
+							</div>
+						</div>
+
+						<div class="quiz-item">
+							<h5>5. Bagaimana cara membuat dropdown select dengan Bootstrap?</h5>
+							<div class="quiz-options">
+								<label
+									><input type="radio" name="q5" />&lt;select class="dropdown"&gt; </label
+								><label
+									><input type="radio" name="q5" data-correct />&lt;select
+									class="form-select"&gt; </label
+								><label
+									><input type="radio" name="q5" />&lt;select class="form-control"&gt; </label
+								><label
+									><input type="radio" name="q5" />&lt;select class="form-option"&gt;
+								</label>
+							</div>
+						</div>
+
+						<div class="quiz-item">
+							<h5>6. Apa fungsi dari atribut "required" pada input form?</h5>
+							<div class="quiz-options">
+								<label
+									><input type="radio" name="q6" data-correct /> Memastikan field harus
+									diisi sebelum form disubmit </label
+								><label
+									><input type="radio" name="q6" /> Membuat field menjadi lebih lebar </label
+								><label
+									><input type="radio" name="q6" /> Menambahkan placeholder otomatis </label
+								><label
+									><input type="radio" name="q6" />
+									Mengubah tipe input
+								</label>
+							</div>
+						</div>
+
+						<div class="quiz-item">
+							<h5>
+								7. Bagaimana cara membuat form layout dengan 2 kolom pada desktop dan 1
+								kolom pada mobile?
+							</h5>
+							<div class="quiz-options">
+								<label
+									><input type="radio" name="q7" />&lt;div
+									class="form-column"&gt;...&lt;/div&gt; </label
+								><label
+									><input type="radio" name="q7" />&lt;div class="form-group row"&gt;
+									&lt;div class="col"&gt;...&lt;/div&gt; &lt;/div&gt; </label
+								><label
+									><input type="radio" name="q7" data-correct />&lt;div class="row"&gt;
+									&lt;div class="col-md-6"&gt;...&lt;/div&gt; &lt;div
+									class="col-md-6"&gt;...&lt;/div&gt; &lt;/div&gt; </label
+								><label
+									><input type="radio" name="q7" />&lt;div
+									class="form-grid"&gt;...&lt;/div&gt;
+								</label>
+							</div>
+						</div>
+
+						<div class="quiz-item">
+							<h5>
+								8. Bagaimana cara menampilkan pesan error validasi pada Bootstrap?
+							</h5>
+							<div class="quiz-options">
+								<label
+									><input type="radio" name="q8" />&lt;div class="form-error"&gt;Pesan
+									error&lt;/div&gt; </label
+								><label
+									><input type="radio" name="q8" data-correct />&lt;div
+									class="invalid-feedback"&gt;Pesan error&lt;/div&gt; </label
+								><label
+									><input type="radio" name="q8" />&lt;div class="error-message"&gt;Pesan
+									error&lt;/div&gt; </label
+								><label
+									><input type="radio" name="q8" />&lt;div class="form-text
+									error"&gt;Pesan error&lt;/div&gt;
+								</label>
+							</div>
+						</div>
+
+						<div class="quiz-item">
+							<h5>
+								9. Class Bootstrap apa yang digunakan untuk membuat tombol submit?
+							</h5>
+							<div class="quiz-options">
+								<label
+									><input type="radio" name="q9" />&lt;button class="form-button"&gt; </label
+								><label
+									><input type="radio" name="q9" />&lt;button class="submit-btn"&gt; </label
+								><label
+									><input type="radio" name="q9" data-correct />&lt;button class="btn
+									btn-primary"&gt; </label
+								><label
+									><input type="radio" name="q9" />&lt;button class="button submit"&gt;
+								</label>
+							</div>
+						</div>
+
+						<div class="quiz-item">
+							<h5>10. Apa fungsi dari class "form-text"?</h5>
+							<div class="quiz-options">
+								<label
+									><input type="radio" name="q10" /> Membuat teks menjadi format form </label
+								><label><input type="radio" name="q10" /> Mengubah ukuran teks </label
+								><label
+									><input type="radio" name="q10" data-correct /> Menampilkan teks
+									bantuan di bawah form control </label
+								><label
+									><input type="radio" name="q10" />
+									Membuat teks menjadi bold
+								</label>
+							</div>
+						</div>
+
+						<button id="check-answers" class="btn btn-primary mt-4">
+							Periksa Jawaban
+						</button>
+						<div id="quiz-result" class="alert alert-success mt-3 d-none">
+							Hasil kuis akan ditampilkan di sini
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+		<!-- Footer -->
+		<footer class="mt-5">
+			<div class="container">
+				<div class="row">
+					<div class="col-md-6">
+						<h5>Formulir Web dengan Bootstrap 5.3</h5>
+						<p>Materi pembelajaran untuk siswa RPL Kelas XI</p>
+					</div>
+					<div class="col-md-6 text-md-end">
+						<p>&copy; 2023 Guru RPL - SMK Teknologi Maju</p>
+						<p>Dibuat dengan Bootstrap 5.3</p>
+					</div>
+				</div>
+			</div>
+		</footer>
+		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+		<script>
+			// Fungsi untuk memeriksa jawaban kuis
+			document
+				.getElementById("check-answers")
+				.addEventListener("click", function () {
+					const correctAnswers = document.querySelectorAll("input[data-correct]");
+					let correctCount = 0;
+					let answeredCount = 0;
+
+					// Hitung jawaban yang benar
+					correctAnswers.forEach(input => {
+						if (input.checked) {
+							correctCount++;
+						}
+					});
+
+					// Hitung jumlah pertanyaan yang dijawab
+					const totalQuestions = 10;
+					const answeredInputs = document.querySelectorAll(
+						'input[type="radio"]:checked'
+					);
+					answeredCount = answeredInputs.length;
+
+					// Tampilkan hasil
+					const resultElement = document.getElementById("quiz-result");
+					if (answeredCount < totalQuestions) {
+						resultElement.textContent = `Anda baru menjawab ${answeredCount} dari ${totalQuestions} pertanyaan. Silakan lengkapi semua jawaban.`;
+						resultElement.className = "alert alert-warning mt-3";
+					} else {
+						resultElement.textContent = `Hasil Kuis: ${correctCount} dari ${totalQuestions} benar (${Math.round(
+							(correctCount / totalQuestions) * 100
+						)}%)`;
+						resultElement.className = "alert alert-success mt-3";
+					}
+					resultElement.classList.remove("d-none");
+
+					// Scroll ke hasil
+					resultElement.scrollIntoView({ behavior: "smooth" });
+				});
+
+			// Tambahkan efek smooth scroll untuk navigasi
+			document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+				anchor.addEventListener("click", function (e) {
+					e.preventDefault();
+					document.querySelector(this.getAttribute("href")).scrollIntoView({
+						behavior: "smooth",
+					});
+				});
+			});
+		</script>
+	</body>
+</html>
